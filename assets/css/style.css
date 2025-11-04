@@ -161,6 +161,15 @@ h6 {
   border: 2px solid var(--primary-orange);
 }
 
+@media (max-width: 600px) {
+  .btn-primary {
+    padding: var(--space-2) var(--space-4); /* smaller padding */
+    font-size: var(--text-sm); /* smaller text for compact look */
+    line-height: 1;
+    gap: var(--space-1);
+  }
+}
+
 .btn-primary:hover {
   background: var(--primary-orange-dark);
   border-color: var(--primary-orange-dark);
@@ -1930,4 +1939,34 @@ h6 {
   .card-title {
     page-break-after: avoid;
   }
+}
+
+
+/* logo-text issue solved */
+.nav__logo a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2); 
+  text-decoration: none;
+  color: var(--charcoal);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 900;
+}
+
+.nav__logo i {
+  color: var(--primary-orange);
+  font-size: var(--text-2xl);
+  display: flex;
+  align-items: center;
+}
+
+.logo-text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.logo-text .highlight {
+  color: var(--primary-orange);
 }
