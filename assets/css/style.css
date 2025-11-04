@@ -589,6 +589,15 @@ h6 {
   flex-wrap: wrap;
 }
 
+/* fixed location search box */
+.location-search input {
+  width: 250px; 
+  max-width: 100%;
+  flex: 1 1 auto; 
+  padding: 3px 10px;
+}
+
+
 .search-box {
   display: flex;
   align-items: center;
