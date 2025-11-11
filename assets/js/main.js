@@ -277,16 +277,39 @@ $$('[data-close-modal]').forEach(btn => {
         }
     });
 });
+// Order buttons - Navigate to menu page
+// Order buttons - Navigate to menu page and flag to open cart
+const orderButtons = $$('#startOrderBtn, #orderNowHero');
+orderButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        console.log('📍 Order button clicked - setting cart flag');
+        
+        // Set flag in sessionStorage
+        sessionStorage.setItem('autoOpenCart', 'true');
+        
+        // Track analytics
+        if (typeof gtag !== 'undefined') {
+            gtag('event', 'begin_checkout', {
+                'event_category': 'Ecommerce',
+                'event_label': 'Order Now Button'
+            });
+        }
+        
+        // Allow navigation
+    });
+});
 
 $$('#startOrderBtn, #orderNowHero').forEach(btn => {
-    btn.addEventListener('click', () => {
-        openModal('locationModal');
-        
+    btn.addEventListener('click', (e) => {
+        // Track the event
         if (typeof gtag !== 'undefined') {
             gtag('event', 'begin_checkout', {
                 'event_category': 'Ecommerce'
             });
         }
+        
+        console.log('Order Now clicked - navigating to menu.html');
+        // Let the default <a> tag behavior work (navigation)
     });
 });
 
@@ -371,7 +394,7 @@ if ('PerformanceObserver' in window) {
     });
     lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
 
-    let clsValue = 0;
+    let clsValue = 0; 
     const clsObserver = new PerformanceObserver((list) => {
         for (const entry of list.getEntries()) {
             if (!entry.hadRecentInput) {
@@ -433,10 +456,21 @@ window.addEventListener('load', () => {
     }
 });
 
-if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+// Service Worker - Only enable in production
+if ('serviceWorker' in navigator && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
-            .then(reg => console.log('Service Worker registered'))
-            .catch(err => console.log('Service Worker registration failed:', err));
+        // Check if sw.js exists first
+        fetch('/sw.js', { method: 'HEAD' })
+            .then(response => {
+                if (response.ok) {
+                    navigator.serviceWorker.register('/sw.js')
+                        .then(reg => console.log('✅ Service Worker registered'))
+                        .catch(err => console.log('❌ Service Worker registration failed:', err));
+                }
+            })
+            .catch(() => {
+                console.log('ℹ️ Service Worker file not found - skipping registration');
+            });
     });
 }
+

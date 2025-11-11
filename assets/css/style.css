@@ -1002,6 +1002,8 @@ h6 {
   justify-content: center;
   padding: var(--space-8);
   grid-column: span 1;
+  margin-bottom: var(--space-8);
+  
 }
 
 .featured-content {
@@ -1980,3 +1982,15 @@ h6 {
 .logo-text .highlight {
   color: var(--primary-orange);
 }
+
+
+.logo-text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.logo-text .highlight {
+  color: var(--primary-orange);
+}
+
