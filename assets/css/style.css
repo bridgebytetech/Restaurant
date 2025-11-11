@@ -326,6 +326,7 @@ h6 {
   align-items: center;
   padding-top: var(--header-height);
   overflow: hidden;
+  margin-top: 25px;
 }
 
 .hero__bg {
